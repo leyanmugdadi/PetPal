@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPal Login</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
+body{
+  min-height:100vh;
+  background:#222;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.page{
+  width:100%;
+  max-width:900px;
+  min-height:530px;
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:40% 60%;
+}
+
+.left{
+  background:url("login-pets.jpeg") center/cover no-repeat;
+  position:relative;
+}
+
+.logo{
+  position:absolute;
+  top:22px;
+  left:28px;
+  font-size:28px;
+  font-weight:800;
+  color:#ff7900;
+}
+
+.logo span{color:#0071c8}
+
+.right{
+  background:#fafafa;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px;
+}
+
+.card{
+  width:100%;
+  max-width:360px;
+  background:#fff;
+  padding:35px;
+  border-radius:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.paw{text-align:center;font-size:38px;color:#ff7900;margin-bottom:10px}
+h1{text-align:center;font-size:24px;margin-bottom:8px}
+.sub{text-align:center;font-size:13px;color:#666;margin-bottom:28px}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+input{
+  width:100%;
+  height:45px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:0 13px;
+  margin-bottom:18px;
+}
+
+.forgot{
+  display:block;
+  font-size:12px;
+  color:#0066c9;
+  text-decoration:none;
+  margin-bottom:20px;
+}
+
+.btn{
+  width:100%;
+  height:45px;
+  border:0;
+  border-radius:8px;
+  background:#0067d8;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.or{text-align:center;margin:18px 0;color:#777;font-size:13px}
+
+.google{
+  width:100%;
+  height:45px;
+  border:1px solid #ddd;
+  background:white;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.bottom{
+  text-align:center;
+  margin-top:25px;
+  font-size:13px;
+}
+
+.bottom a{
+  color:#ff7900;
+  font-weight:700;
+  text-decoration:none;
+}
+
+@media(max-width:768px){
+  .page{grid-template-columns:1fr}
+  .left{height:250px}
+  .right{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="left">
+    <div class="logo"></div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <div class="paw">🐾</div>
+      <h1>Welcome Back!</h1>
+      <p class="sub">Login to your account to continue</p>
+
+      <form>
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email">
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password">
+
+       <a class="forgot" href="forgot-password.html">Forgot Password?</a>
+
+        <button class="btn" type="submit">Login</button>
+
+        <div class="or">or</div>
+
+        <button class="google" type="button">🌐 Login with Google</button>
+
+        <p class="bottom">
+          Don't have an account?
+          <a href="register.html">Register</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

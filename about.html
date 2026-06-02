@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - PetPal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f5f5;
+display:flex;
+justify-content:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:900px;
+background:#fff;
+border-radius:25px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+margin-bottom:25px;
+}
+
+.back-btn{
+position:absolute;
+left:0;
+font-size:30px;
+cursor:pointer;
+text-decoration:none;
+color:#222;
+}
+
+.logo{
+height:70px;
+}
+
+.top-section{
+display:grid;
+grid-template-columns:1.2fr 1fr;
+gap:20px;
+align-items:start;
+margin-bottom:25px;
+}
+
+.top-section img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:16px;
+}
+
+.about-box h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.about-box p{
+font-size:18px;
+color:#555;
+line-height:1.6;
+}
+
+.middle{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+align-items:center;
+margin-top:20px;
+}
+
+.middle img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:16px;
+}
+
+.who h2{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.who p{
+line-height:1.8;
+color:#555;
+}
+
+.values-title{
+text-align:center;
+font-size:32px;
+font-weight:700;
+margin:40px 0;
+}
+
+.values{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+text-align:center;
+}
+
+.value-card{
+padding:15px;
+}
+
+.icon{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.value-card h3{
+margin-bottom:10px;
+}
+
+.value-card p{
+font-size:14px;
+color:#666;
+line-height:1.6;
+}
+
+@media(max-width:768px){
+
+.top-section,
+.middle{
+grid-template-columns:1fr;
+}
+
+.values{
+grid-template-columns:repeat(2,1fr);
+}
+
+.about-box h1{
+font-size:30px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<a href="user-home.html" class="back-btn">←</a>
+
+<img src="logo.png" class="logo">
+
+</div>
+
+<div class="top-section">
+
+<img src="about1.png">
+
+<div class="about-box">
+
+<h1>About Us</h1>
+
+<p>
+We're passionate about pets and the people who love them.
+</p>
+
+</div>
+
+</div>
+
+<div class="middle">
+
+<div class="who">
+
+<h2>Who We Are</h2>
+
+<p>
+PetPal was founded with a simple mission:
+to make pet care easier, more accessible,
+and more loving for every pet and pet owner.
+<br><br>
+We bring together trusted veterinary clinics,
+quality pet products, and adoption services
+in one place.
+</p>
+
+</div>
+
+<img src="about2.png">
+
+</div>
+
+<h2 class="values-title">Our Values</h2>
+
+<div class="values">
+
+<div class="value-card">
+<div class="icon">❤️</div>
+<h3>Compassion</h3>
+<p>We treat every pet like family.</p>
+</div>
+
+<div class="value-card">
+<div class="icon">👤</div>
+<h3>Trust</h3>
+<p>We partner only with trusted professionals.</p>
+</div>
+
+<div class="value-card">
+<div class="icon">⚙️</div>
+<h3>Quality</h3>
+<p>We provide the best for your pets.</p>
+</div>
+
+<div class="value-card">
+<div class="icon">✨</div>
+<h3>Community</h3>
+<p>We build a community of pet lovers.</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

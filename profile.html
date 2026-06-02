@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPal Profile</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+  background:#111;
+}
+
+.phone{
+  width:390px;
+  min-height:100vh;
+  margin:auto;
+  background:#fff;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero{
+  height:280px;
+  background:
+    linear-gradient(to bottom,rgba(255,255,255,.1),rgba(0,0,0,.05)),
+    url("https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?q=80&w=900") center/cover no-repeat;
+  padding:22px;
+  position:relative;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+
+
+
+
+.icons{
+  display:flex;
+  gap:10px;
+}
+
+.icon{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+  position:relative;
+}
+
+.badge{
+  position:absolute;
+  top:-6px;
+  right:-5px;
+  width:20px;
+  height:20px;
+  background:#ff6b00;
+  color:#fff;
+  font-size:11px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+.main-card{
+  background:#fff;
+  margin:-42px 20px 14px;
+  border-radius:14px;
+  position:relative;
+  z-index:5;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+  overflow:hidden;
+}
+
+.welcome{
+  padding:16px;
+  font-size:17px;
+  font-weight:800;
+  border-bottom:1px solid #ddd;
+}
+
+.pet-info{
+  padding:16px;
+}
+
+.pet-row{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:14px;
+  align-items:start;
+}
+
+.pet-img{
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.pet-name{
+  font-size:18px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.details{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px 12px;
+  font-size:12px;
+}
+
+.details span{
+  color:#555;
+  display:block;
+  margin-bottom:3px;
+}
+
+.details b{
+  color:#111;
+  font-size:12px;
+}
+
+.visits{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin-top:20px;
+  gap:20px;
+  font-size:13px;
+}
+
+.visits span{
+  color:#444;
+  display:block;
+  margin-bottom:5px;
+}
+
+.visits b{
+  font-size:14px;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:16px;
+}
+
+.btn{
+  height:48px;
+  border-radius:9px;
+  color:#fff;
+  font-weight:900;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.blue{background:#006bd6}
+.orange{background:#ff6b00}
+
+.card{
+  background:#fff;
+  margin:14px 20px;
+  border-radius:14px;
+  box-shadow:0 8px 22px rgba(0,0,0,.16);
+  overflow:hidden;
+}
+
+.adopt-card{
+  display:grid;
+  grid-template-columns:115px 1fr;
+}
+
+.adopt-card img{
+  width:115px;
+  height:125px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:16px;
+  position:relative;
+}
+
+.arrow{
+  position:absolute;
+  top:16px;
+  right:16px;
+  font-size:24px;
+  color:#aaa;
+}
+
+.card-content h3{
+  font-size:17px;
+  margin-bottom:6px;
+}
+
+.card-content p{
+  color:#555;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.small-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.small-btn{
+  height:42px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  color:#006bd6;
+  background:#fff;
+}
+
+.small-btn.orange-text{
+  color:#ff6b00;
+}
+
+.service-card{
+  padding:16px;
+}
+
+.service-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.service-head h3{
+  font-size:17px;
+}
+
+.service-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.bottom-space{
+  height:18px;
+}
+
+@media(max-width:430px){
+  .phone{
+    width:100%;
+  }
+
+  .hero{
+    height:275px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+  <section class="hero">
+    <div class="top">
+      
+
+      
+    </div>
+  </section>
+
+  <section class="main-card">
+    <div class="welcome">Welcome back, Ahmed!</div>
+
+    <div class="pet-info">
+      <div class="pet-row">
+        <img class="pet-img" src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?q=80&w=400">
+
+        <div>
+          <div class="pet-name">Buddy 🐾</div>
+
+          <div class="details">
+            <div>
+              <span>Species</span>
+              <b>Dog</b>
+            </div>
+
+            <div>
+              <span>Breed</span>
+              <b>Beagle</b>
+            </div>
+
+            <div>
+              <span>Age</span>
+              <b>Age</b>
+            </div>
+
+            <div>
+              <span>Age</span>
+              <b>2 Years</b>
+            </div>
+
+            <div>
+              <span>Weight</span>
+              <b>12 kg</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visits">
+        <div>
+          <span>Last Visit</span>
+          <b>15 May 2024</b>
+        </div>
+
+        <div>
+          <span>Next Visit</span>
+          <b>15 Jun 2024</b>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="pet-profile.html" class="btn blue">View Profile</a>
+        <a href="clinics.html" class="btn orange">New Visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card adopt-card">
+    <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?q=80&w=400">
+
+    <div class="card-content">
+      <span class="arrow">›</span>
+      <h3>Adopt or Shop</h3>
+      <p>Find your new best friend</p>
+
+      <div class="small-actions">
+        <a href="adoption.html" class="small-btn">Adopt a Pet</a>
+        <a href="products.html" class="small-btn orange-text">Visit Shop</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card service-card">
+    <div class="service-head">
+      <h3>Pet Services</h3>
+      <span class="arrow" style="position:static">›</span>
+    </div>
+
+    <div class="service-actions">
+      <a href="clinics.html" class="small-btn">📅 Book Appointment</a>
+      <a href="clinics.html" class="small-btn">📍 Find a Clinic</a>
+    </div>
+  </section>
+
+  <div class="bottom-space"></div>
+
+</div>
+
+</body>
+</html>

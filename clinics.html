@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPal Clinics</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{background:#111;color:#111}
+a{text-decoration:none;color:inherit}
+
+.page{
+  width:100%;
+  max-width:1180px;
+  min-height:100vh;
+  margin:auto;
+  background:#fff;
+  padding:22px;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.logo{
+  text-align:center;
+  font-size:42px;
+  font-weight:900;
+  line-height:1;
+}
+
+.logo .orange{color:#ff6b00}
+.logo .blue{color:#006bd6}
+
+.back{
+  font-size:32px;
+  font-weight:900;
+}
+
+.header-actions{
+  display:flex;
+  gap:10px;
+}
+
+.icon{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  border:1px solid #eee;
+  font-size:20px;
+}
+
+.title{
+  margin-bottom:18px;
+}
+
+.title h1{
+  font-size:34px;
+  margin-bottom:6px;
+}
+
+.title p{
+  color:#777;
+}
+
+.search-row{
+  display:grid;
+  grid-template-columns:1fr 52px;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.search-box{
+  height:52px;
+  border:1px solid #ddd;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 16px;
+}
+
+.search-box input{
+  border:0;
+  outline:0;
+  width:100%;
+  font-size:15px;
+}
+
+.filter{
+  border:1px solid #ddd;
+  border-radius:12px;
+  background:#fff;
+  font-size:22px;
+}
+
+.clinic-list{
+  display:grid;
+  gap:18px;
+}
+
+.clinic-card{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  gap:18px;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:16px;
+  padding:12px;
+  box-shadow:0 8px 22px rgba(0,0,0,.08);
+}
+
+.clinic-card img{
+  width:100%;
+  height:160px;
+  border-radius:13px;
+  object-fit:cover;
+}
+
+.clinic-info{
+  padding:6px 4px;
+  position:relative;
+}
+
+.clinic-info h3{
+  font-size:22px;
+  margin-bottom:8px;
+}
+
+.clinic-info p{
+  color:#555;
+  margin-bottom:8px;
+  font-size:15px;
+}
+
+.rating{
+  color:#ff8a00;
+  font-weight:800;
+}
+
+.open{
+  color:#139b4f;
+  font-weight:800;
+}
+
+.badge{
+  position:absolute;
+  top:4px;
+  right:4px;
+  background:#006bd6;
+  color:white;
+  padding:7px 12px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:900;
+}
+
+.details{
+  border:0;
+  background:transparent;
+  color:#006bd6;
+  font-weight:900;
+  cursor:pointer;
+  margin-top:8px;
+  font-size:14px;
+}
+
+/* CLINIC DETAILS POPUP */
+.clinic-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  padding:14px;
+}
+
+.clinic-modal.show{
+  display:flex;
+}
+
+.clinic-sheet{
+  width:100%;
+  max-width:430px;
+  max-height:96vh;
+  background:#fff;
+  border-radius:22px;
+  overflow:auto;
+  position:relative;
+  box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+
+.modal-top{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.modal-back{
+  position:absolute;
+  left:15px;
+  top:20px;
+  border:0;
+  background:#fff;
+  font-size:32px;
+  width:36px;
+  height:36px;
+  cursor:pointer;
+}
+
+.modal-icons{
+  position:absolute;
+  right:15px;
+  top:20px;
+  display:flex;
+  gap:12px;
+}
+
+.modal-icons button{
+  border:0;
+  background:white;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.modal-logo{
+  text-align:center;
+  line-height:.85;
+}
+
+.modal-logo .pets{
+  font-size:22px;
+}
+
+.modal-logo h1{
+  font-size:34px;
+  font-weight:900;
+}
+
+.modal-logo .orange{color:#ff6b00}
+.modal-logo .blue{color:#006bd6}
+
+.clinic-cover{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+}
+
+.clinic-main{
+  padding:16px;
+  text-align:center;
+}
+
+.clinic-main h2{
+  font-size:21px;
+  margin-bottom:5px;
+}
+
+.clinic-main .location{
+  color:#555;
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+.meta{
+  font-size:13px;
+  margin-bottom:14px;
+}
+
+.tabs{
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #eee;
+  margin-bottom:14px;
+  font-size:12px;
+  font-weight:900;
+}
+
+.tabs span{
+  padding:10px 0;
+}
+
+.tabs .active{
+  color:#ff6b00;
+  border-bottom:2px solid #ff6b00;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 120px;
+  gap:12px;
+  text-align:left;
+  align-items:end;
+}
+
+.about-grid h3{
+  margin:10px 0 7px;
+  font-size:15px;
+}
+
+.about-grid p{
+  color:#555;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.service-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  font-size:12px;
+  margin-top:10px;
+}
+
+.dog-side{
+  width:120px;
+  height:220px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.doctor-title{
+  text-align:left;
+  margin:14px 0 8px;
+  font-size:15px;
+}
+
+.doctor-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.doctor-card{
+  border:1px solid #eee;
+  border-radius:10px;
+  padding:8px;
+  font-size:10px;
+  text-align:center;
+  background:#fff;
+}
+
+.doctor-card img{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:5px;
+}
+
+.doctor-card b,
+.doctor-card small{
+  display:block;
+}
+
+.booking-box{
+  display:none;
+  text-align:left;
+  border:1px solid #eee;
+  border-radius:14px;
+  padding:14px;
+  margin:14px 0;
+  background:#fafafa;
+}
+
+.booking-box.show{
+  display:block;
+}
+
+.booking-box h3{
+  text-align:center;
+  margin-bottom:12px;
+}
+
+.booking-box label{
+  display:block;
+  font-weight:800;
+  margin:10px 0 6px;
+  font-size:13px;
+}
+
+.booking-box input,
+.booking-box select{
+  width:100%;
+  height:44px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:0 10px;
+  font-size:14px;
+}
+
+.confirm{
+  width:100%;
+  height:46px;
+  border:0;
+  background:#ff6b00;
+  color:white;
+  font-weight:900;
+  border-radius:10px;
+  margin-top:14px;
+  cursor:pointer;
+}
+
+.success{
+  display:none;
+  background:#e9f8ef;
+  color:#15803d;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  font-weight:800;
+  margin-top:10px;
+  font-size:13px;
+}
+
+.modal-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:14px;
+}
+
+.call,.book{
+  height:48px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  font-weight:900;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+.call{background:#006bd6}
+.book{background:#ff6b00}
+
+/* RESPONSIVE */
+@media(min-width:900px){
+  .page{
+    border-radius:22px;
+    margin:24px auto;
+    padding:34px 46px;
+  }
+
+  .clinic-list{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .clinic-card{
+    grid-template-columns:190px 1fr;
+  }
+
+  .clinic-card img{
+    height:150px;
+  }
+
+  .clinic-sheet{
+    max-width:520px;
+  }
+
+  .clinic-cover{
+    height:220px;
+  }
+}
+
+@media(max-width:899px){
+  .page{
+    max-width:520px;
+  }
+
+  .logo{
+    font-size:36px;
+  }
+
+  .title h1{
+    font-size:30px;
+  }
+
+  .clinic-card{
+    grid-template-columns:150px 1fr;
+  }
+
+  .clinic-card img{
+    height:145px;
+  }
+
+  .clinic-info h3{
+    font-size:18px;
+  }
+}
+
+@media(max-width:520px){
+  body{
+    background:#fff;
+  }
+
+  .page{
+    padding:16px;
+    max-width:100%;
+  }
+
+  .logo{
+    font-size:34px;
+  }
+
+  .title h1{
+    font-size:28px;
+  }
+
+  .search-row{
+    grid-template-columns:1fr 48px;
+  }
+
+  .clinic-card{
+    grid-template-columns:135px 1fr;
+    gap:12px;
+    padding:10px;
+  }
+
+  .clinic-card img{
+    height:130px;
+  }
+
+  .clinic-info h3{
+    font-size:16px;
+  }
+
+  .clinic-info p{
+    font-size:12px;
+    margin-bottom:6px;
+  }
+
+  .badge{
+    position:static;
+    display:inline-block;
+    margin-bottom:7px;
+  }
+
+  .details{
+    font-size:13px;
+  }
+
+  .clinic-sheet{
+    border-radius:18px;
+  }
+
+  .about-grid{
+    grid-template-columns:1fr 100px;
+  }
+
+  .dog-side{
+    width:100px;
+    height:200px;
+  }
+
+  .doctor-row{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <a href="user-home.html" class="back">‹</a>
+
+    <a href="user-home.html" class="logo">
+      🐱🐾🐶<br>
+      <span class="orange">Pet</span><span class="blue">Pal</span>
+    </a>
+
+    <div class="header-actions">
+      <a href="products.html" class="icon">🔍</a>
+      <a href="cart.html" class="icon">🛒</a>
+    </div>
+  </header>
+
+  <section class="title">
+    <h1>Clinics</h1>
+    <p>Find trusted veterinary clinics near you.</p>
+  </section>
+
+  <section class="search-row">
+    <div class="search-box">
+      🔍
+      <input type="text" placeholder="Search clinics, services, or locations...">
+    </div>
+
+    <button class="filter">☰</button>
+  </section>
+
+  <section class="clinic-list">
+
+    <div class="clinic-card">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800">
+      <div class="clinic-info">
+        <span class="badge">Top Rated</span>
+        <h3>PetPal Veterinary Hospital</h3>
+        <p>Amman, Abdoun</p>
+        <p><span class="rating">★ 4.8</span> (230 reviews)</p>
+        <p><span class="open">● Open 24/7</span></p>
+        <button class="details" onclick="openClinicDetails('PetPal Veterinary Hospital')">View Details ›</button>
+      </div>
+    </div>
+
+    <div class="clinic-card">
+      <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=800">
+      <div class="clinic-info">
+        <h3>Pet Care Center</h3>
+        <p>Amman, Shmeisani</p>
+        <p><span class="rating">★ 4.6</span> (180 reviews)</p>
+        <p>🕘 10:00 AM - 8:00 PM</p>
+        <button class="details" onclick="openClinicDetails('Pet Care Center')">View Details ›</button>
+      </div>
+    </div>
+
+    <div class="clinic-card">
+      <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=800">
+      <div class="clinic-info">
+        <h3>Happy Paws Clinic</h3>
+        <p>Irbid, King Street</p>
+        <p><span class="rating">★ 4.5</span> (120 reviews)</p>
+        <p>🕘 9:00 AM - 9:00 PM</p>
+        <button class="details" onclick="openClinicDetails('Happy Paws Clinic')">View Details ›</button>
+      </div>
+    </div>
+
+    <div class="clinic-card">
+      <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=800">
+      <div class="clinic-info">
+        <h3>Pet Wellness Clinic</h3>
+        <p>Zarqa, Al Nuzha</p>
+        <p><span class="rating">★ 4.7</span> (210 reviews)</p>
+        <p>🕘 11:00 AM - 8:00 PM</p>
+        <button class="details" onclick="openClinicDetails('Pet Wellness Clinic')">View Details ›</button>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- CLINIC DETAILS MODAL -->
+<div class="clinic-modal" id="clinicModal">
+  <div class="clinic-sheet">
+
+    <div class="modal-top">
+      <button class="modal-back" onclick="closeClinicDetails()">‹</button>
+
+      <div class="modal-logo">
+        <div class="pets">🐱🐾🐶</div>
+        <h1><span class="orange">Pet</span><span class="blue">Pal</span></h1>
+      </div>
+
+      <div class="modal-icons">
+        <button>↗</button>
+        <button>♡</button>
+      </div>
+    </div>
+
+    <img class="clinic-cover" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1000">
+
+    <div class="clinic-main">
+      <h2 id="modalClinicName">PetPal Veterinary Hospital</h2>
+      <p class="location">Amman, Abdoun – Behind Taj Mall</p>
+      <div class="meta">⭐ 4.8 (230 reviews) &nbsp; 🟢 Open 24/7</div>
+
+      <div class="tabs">
+        <span class="active">Overview</span>
+        <span>Services</span>
+        <span>Doctors</span>
+        <span>Gallery</span>
+        <span>Reviews</span>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <h3>About Us</h3>
+          <p>We provide the best care for your pets with a team of experienced doctors and modern equipment.</p>
+
+          <h3>Our Services</h3>
+          <div class="service-list">
+            <span>🩺 General Checkup</span>
+            <span>🥗 Diet & Nutrition</span>
+            <span>💉 Vaccinations</span>
+            <span>✂️ Surgery</span>
+            <span>🦷 Dental Care</span>
+            <span>🚨 Emergency Care</span>
+            <span>🐾 Pet Grooming</span>
+            <span>🔬 Laboratory</span>
+          </div>
+        </div>
+
+        <img class="dog-side" src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=500">
+      </div>
+
+      <h3 class="doctor-title">Our Doctors</h3>
+
+      <div class="doctor-row">
+        <div class="doctor-card">
+          <img src="https://i.pravatar.cc/100?img=12">
+          <b>Dr. Ahmed Hassan</b>
+          <small>Veterinarian · 10 years</small>
+        </div>
+
+        <div class="doctor-card">
+          <img src="https://i.pravatar.cc/100?img=47">
+          <b>Dr. Sara Ali</b>
+          <small>Veterinarian · 8 years</small>
+        </div>
+
+        <div class="doctor-card">
+          <img src="https://i.pravatar.cc/100?img=32">
+          <b>Dr. Mahmoud</b>
+          <small>Veterinarian · 12 years</small>
+        </div>
+      </div>
+
+      <div class="booking-box" id="bookingBox">
+        <h3>Book Appointment</h3>
+
+        <label>Choose Day</label>
+        <input type="date" id="bookingDate">
+
+        <label>Choose Time</label>
+        <select id="bookingTime">
+          <option value="">Select time</option>
+          <option>09:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>12:00 PM</option>
+          <option>03:00 PM</option>
+          <option>05:00 PM</option>
+        </select>
+
+        <label>Service Type</label>
+        <select id="bookingService">
+          <option value="">Select service</option>
+          <option>General Checkup</option>
+          <option>Vaccination</option>
+          <option>Emergency Care</option>
+          <option>Dental Care</option>
+          <option>Surgery Consultation</option>
+        </select>
+
+        <button class="confirm" onclick="confirmBooking()">Confirm Appointment</button>
+        <div class="success" id="successBox">✅ Appointment sent to Clinic Dashboard</div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="tel:0791234567" class="call">📞 Call Now</a>
+        <button onclick="showBookingBox()" class="book">📅 Book Appointment</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+let currentClinic = "";
+
+function openClinicDetails(clinicName){
+  currentClinic = clinicName;
+  document.getElementById("modalClinicName").textContent = clinicName;
+  document.getElementById("clinicModal").classList.add("show");
+  document.getElementById("bookingBox").classList.remove("show");
+  document.getElementById("successBox").style.display = "none";
+  document.getElementById("bookingDate").value = "";
+  document.getElementById("bookingTime").value = "";
+  document.getElementById("bookingService").value = "";
+}
+
+function closeClinicDetails(){
+  document.getElementById("clinicModal").classList.remove("show");
+}
+
+function showBookingBox(){
+  document.getElementById("bookingBox").classList.add("show");
+}
+
+function confirmBooking(){
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  const service = document.getElementById("bookingService").value;
+
+  if(!date || !time || !service){
+    alert("Please choose day, time, and service.");
+    return;
+  }
+
+  const bookingData = {
+    clinic: currentClinic,
+    date: date,
+    time: time,
+    service: service,
+    petOwner: "Ahmed",
+    petName: "Buddy",
+    status: "New Booking"
+  };
+
+  localStorage.setItem("latestClinicBooking", JSON.stringify(bookingData));
+  document.getElementById("successBox").style.display = "block";
+
+  setTimeout(()=>{
+    closeClinicDetails();
+  },1500);
+}
+
+document.getElementById("clinicModal").addEventListener("click", function(e){
+  if(e.target === this){
+    closeClinicDetails();
+  }
+});
+</script>
+
+</body>
+</html>

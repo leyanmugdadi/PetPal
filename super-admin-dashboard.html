@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Admin Dashboard</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Tahoma,sans-serif}
+body{background:#fff;color:#111}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh;direction:ltr}
+.sidebar{background:#fff;border-right:1px solid #eee;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.logo{text-align:center;margin-bottom:28px}
+.logo .pets{font-size:44px}
+.logo h1{font-size:48px;line-height:.9}
+.pet{color:#ff5b12}.pal{color:#0b70c9}
+.logo small{font-weight:700;color:#444}
+.menu a{display:flex;align-items:center;gap:12px;text-decoration:none;color:#111;background:#fff;border:1px solid #eee;border-radius:12px;padding:15px 18px;margin-bottom:14px;font-weight:900}
+.menu a.active,.menu a:hover{background:linear-gradient(90deg,#ff4d00,#ff7a18);color:#fff;box-shadow:0 8px 18px rgba(255,91,16,.25)}
+.logout{display:flex;align-items:center;justify-content:space-between}
+.logout a{text-decoration:none;color:#ff5b12;border:1px solid #eee;padding:12px 18px;border-radius:10px;font-weight:900}
+
+.main{padding:20px 28px;direction:rtl}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.left-top{display:flex;gap:14px;align-items:center}
+.menu-btn{width:42px;height:42px;border-radius:50%;border:1px solid #eee;background:#fff;font-size:22px}
+.panel-title{background:#eaf5ff;color:#0b70c9;padding:8px 16px;border-radius:8px;font-size:20px;font-weight:900}
+.top-icons{display:flex;align-items:center;gap:14px}
+.icon{width:42px;height:42px;border:1px solid #eee;border-radius:50%;display:grid;place-items:center;background:#fff}
+.profile{display:flex;align-items:center;gap:10px;direction:ltr}
+.avatar{width:42px;height:42px;border-radius:50%;background:#fff3e8;display:grid;place-items:center;font-size:23px}
+.profile strong{display:block;font-size:14px}
+.profile small{color:#777}
+
+.page-title{text-align:center;margin-bottom:22px}
+.page-title h2{font-size:27px}
+.page-title p{color:#777;font-size:14px;margin-top:4px}
+
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
+.tabs button{border:1px solid #eee;background:#fff;padding:12px;border-radius:8px;font-weight:800}
+.tabs button.active{background:linear-gradient(90deg,#ff4d00,#ff7a18);color:#fff}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.stat{border:1px solid #eee;border-radius:12px;padding:18px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.stat .label{display:flex;justify-content:space-between;color:#666;font-size:13px;margin-bottom:9px}
+.stat strong{font-size:28px}
+.stat small{display:block;margin-top:6px;color:#777}
+
+.grid{display:grid;grid-template-columns:1.2fr .9fr;gap:16px;margin-bottom:16px}
+.card{background:#fff;border:1px solid #eee;border-radius:12px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.card h3{margin-bottom:16px}
+
+.chart{height:260px;display:flex;align-items:end;gap:18px;border-left:1px solid #eee;border-bottom:1px solid #eee;padding:20px;direction:ltr}
+.bar{flex:1;background:#0b70c9;border-radius:8px 8px 0 0}
+.bar.orange{background:#ff5b12}
+
+.progress-row{display:grid;grid-template-columns:95px 1fr 45px;align-items:center;gap:12px;margin-bottom:18px}
+.track{height:9px;background:#eee;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#0b70c9;border-radius:99px}
+.fill.orange{background:#ff5b12}
+
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.quick{border:1px solid #eee;border-radius:12px;padding:18px;background:#fff;text-decoration:none;color:#111;box-shadow:0 4px 14px rgba(0,0,0,.04);transition:.2s}
+.quick:hover{transform:translateY(-3px);border-color:#ff5b12}
+.quick .q-icon{font-size:32px;margin-bottom:8px}
+.quick h4{margin-bottom:6px}
+.quick p{color:#666;font-size:13px}
+
+table{width:100%;border-collapse:collapse;direction:rtl}
+th,td{padding:12px;border-bottom:1px solid #eee;font-size:14px;text-align:right}
+th{color:#666}
+.badge{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900}
+.active-b{background:#e9f8ef;color:#18964b}
+.pending-b{background:#fff4df;color:#c07a00}
+.blocked-b{background:#ffe8e8;color:#d33}
+.rating{color:#ff8a00}
+
+.request-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.request{border:1px solid #eee;border-radius:12px;padding:16px;background:#fff}
+.request h4{margin-bottom:10px}
+.request p{color:#666;font-size:13px;margin:6px 0}
+.actions{display:flex;gap:8px;margin-top:14px}
+.btn{border:0;background:linear-gradient(90deg,#ff4d00,#ff7a18);color:#fff;padding:10px 16px;border-radius:8px;font-weight:900;text-decoration:none;cursor:pointer}
+.btn.blue{background:#0b70c9}
+.btn.reject{background:#fff;color:#d33;border:1px solid #f3b7b7}
+
+@media(max-width:1000px){
+.layout{grid-template-columns:1fr}
+.stats,.tabs,.grid,.quick-grid,.request-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.main{padding:16px}
+.topbar,.top-icons{flex-direction:column;align-items:flex-start}
+.stats{grid-template-columns:1fr 1fr}
+.logo h1{font-size:38px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="pets">🐱🐾🐶</div>
+        <h1><span class="pet">Pet</span><span class="pal">Pal</span></h1>
+        <small>— Your Pet's Best Friend —</small>
+      </div>
+
+      <nav class="menu">
+        <a class="active" href="super-admin-dashboard.html">🐾 Dashboard</a>
+        <a href="user-home.html">👤 User Home</a>
+        <a href="clinic-dashboard.html">🏥 Clinics</a>
+        <a href="doctor-dashboard.html">👨‍⚕️ Doctors</a>
+        <a href="store-dashboard.html">🏪 Store</a>
+      </nav>
+    </div>
+
+    <div class="logout">
+      <a href="login.html">Logout</a>
+      <span style="font-size:34px;color:#0b70c9">🐾</span>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="left-top">
+       
+        <div class="panel-title">Super Admin Panel</div>
+      </div>
+
+      <div class="top-icons">
+        <div class="icon">🔍</div>
+        <div class="icon">🔔</div>
+        <div class="icon">✉️</div>
+        <div class="profile">
+          <div class="avatar">👨‍💼</div>
+          <div>
+            <strong>Daniel Carter</strong>
+            <small>Platform Admin</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-title">
+      <h2>لوحة تحكم الأدمن العامة</h2>
+      <p>إدارة المستخدمين، العيادات، الأطباء، والمتاجر من مكان واحد</p>
+    </div>
+
+    
+
+    <section class="stats">
+      <div class="stat">
+        <div class="label">👤 Users</div>
+        <strong>4,280</strong>
+        <small>+12% this month</small>
+      </div>
+
+      <div class="stat">
+        <div class="label">🏥 Clinics</div>
+        <strong>86</strong>
+        <small>12 pending</small>
+      </div>
+
+      <div class="stat">
+        <div class="label">👨‍⚕️ Doctors</div>
+        <strong>247</strong>
+        <small>18 new</small>
+      </div>
+
+      <div class="stat">
+        <div class="label">🏪 Stores</div>
+        <strong>132</strong>
+        <small>9 pending</small>
+      </div>
+
+      <div class="stat">
+        <div class="label">⭐ Avg. Rating</div>
+        <strong>4.6</strong>
+        <small>Platform average</small>
+      </div>
+    </section>
+
+    <section class="quick-grid">
+      <a class="quick" href="user-home.html">
+        <div class="q-icon">👤</div>
+        <h4>User Home</h4>
+        <p>افتح صفحة الهوم الخاصة بالمستخدم.</p>
+      </a>
+
+      <a class="quick" href="clinic-dashboard.html">
+        <div class="q-icon">🏥</div>
+        <h4>Clinic Dashboard</h4>
+        <p>إدارة لوحة العيادة والمواعيد.</p>
+      </a>
+
+      <a class="quick" href="doctor-dashboard.html">
+        <div class="q-icon">👨‍⚕️</div>
+        <h4>Doctor Dashboard</h4>
+        <p>فتح لوحة الطبيب مباشرة.</p>
+      </a>
+
+      <a class="quick" href="store-dashboard.html">
+        <div class="q-icon">🏪</div>
+        <h4>Store Dashboard</h4>
+        <p>إدارة لوحة المتجر والمنتجات.</p>
+      </a>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Platform Activity Over Time</h3>
+        <div class="chart">
+          <div class="bar" style="height:35%"></div>
+          <div class="bar orange" style="height:48%"></div>
+          <div class="bar" style="height:58%"></div>
+          <div class="bar orange" style="height:62%"></div>
+          <div class="bar" style="height:74%"></div>
+          <div class="bar orange" style="height:88%"></div>
+          <div class="bar" style="height:80%"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Top Sections</h3>
+
+        <div class="progress-row">
+          <span>Clinics</span>
+          <div class="track"><div class="fill" style="width:76%"></div></div>
+          <b>76%</b>
+        </div>
+
+        <div class="progress-row">
+          <span>Stores</span>
+          <div class="track"><div class="fill orange" style="width:63%"></div></div>
+          <b>63%</b>
+        </div>
+
+        <div class="progress-row">
+          <span>Users</span>
+          <div class="track"><div class="fill" style="width:85%"></div></div>
+          <b>85%</b>
+        </div>
+
+        <div class="progress-row">
+          <span>Doctors</span>
+          <div class="track"><div class="fill orange" style="width:54%"></div></div>
+          <b>54%</b>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Latest Accounts</h3>
+
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Page</th>
+          </tr>
+
+          <tr>
+            <td>Sara Ahmed</td>
+            <td>User</td>
+            <td><span class="badge active-b">Active</span></td>
+            <td><a class="btn blue" href="user-home.html">Open</a></td>
+          </tr>
+
+          <tr>
+            <td>Al Amana Clinic</td>
+            <td>Clinic</td>
+            <td><span class="badge pending-b">Pending</span></td>
+            <td><a class="btn blue" href="clinic-dashboard.html">Open</a></td>
+          </tr>
+
+          <tr>
+            <td>Dr. Ahmad Saeed</td>
+            <td>Doctor</td>
+            <td><span class="badge active-b">Active</span></td>
+            <td><a class="btn blue" href="doctor-dashboard.html">Open</a></td>
+          </tr>
+
+          <tr>
+            <td>Pet Land Store</td>
+            <td>Store</td>
+            <td><span class="badge active-b">Active</span></td>
+            <td><a class="btn blue" href="store-dashboard.html">Open</a></td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Recent Reviews</h3>
+
+        <table>
+          <tr>
+            <th>Section</th>
+            <th>Rating</th>
+          </tr>
+          <tr>
+            <td>Clinic Service</td>
+            <td class="rating">★★★★★</td>
+          </tr>
+          <tr>
+            <td>Store Order</td>
+            <td class="rating">★★★★☆</td>
+          </tr>
+          <tr>
+            <td>Doctor Visit</td>
+            <td class="rating">★★★★★</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>طلبات التسجيل الجديدة</h3>
+
+      <div class="request-grid">
+        <div class="request">
+          <h4>🏥 عيادة الأمانة البيطرية</h4>
+          <p>النوع: Clinic</p>
+          <p>الحالة: بانتظار المراجعة</p>
+          <div class="actions">
+            <a class="btn blue" href="clinic-dashboard.html">مراجعة</a>
+            <button class="btn reject">رفض</button>
+          </div>
+        </div>
+
+        <div class="request">
+          <h4>👨‍⚕️ Dr. Lina Hassan</h4>
+          <p>النوع: Doctor</p>
+          <p>الحالة: بانتظار التحقق</p>
+          <div class="actions">
+            <a class="btn blue" href="doctor-dashboard.html">مراجعة</a>
+            <button class="btn reject">رفض</button>
+          </div>
+        </div>
+
+        <div class="request">
+          <h4>🏪 Pet Friends Store</h4>
+          <p>النوع: Store</p>
+          <p>الحالة: بانتظار المراجعة</p>
+          <div class="actions">
+            <a class="btn blue" href="store-dashboard.html">مراجعة</a>
+            <button class="btn reject">رفض</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

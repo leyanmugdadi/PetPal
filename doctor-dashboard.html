@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+  background:#fff;
+  color:#111;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+  background:#fff;
+  border-right:1px solid #eee;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.logo{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.logo-main{
+  font-size:46px;
+  font-weight:900;
+  line-height:1;
+}
+
+.logo-main .orange{color:#ff5b12}
+.logo-main .blue{color:#0b70c9}
+
+.logo small{
+  display:block;
+  margin-top:5px;
+  color:#444;
+  font-weight:600;
+}
+
+.menu a{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#111;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:12px;
+  padding:15px 18px;
+  margin-bottom:14px;
+  font-weight:800;
+}
+
+.menu a.active,
+.menu a:hover{
+  background:linear-gradient(90deg,#ff4d00,#ff7a18);
+  color:white;
+  box-shadow:0 8px 18px rgba(255,91,16,.25);
+}
+
+.logout{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logout a{
+  text-decoration:none;
+  color:#ff5b12;
+  border:1px solid #eee;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:800;
+}
+
+/* Main */
+.main{
+  padding:20px 28px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.left-top{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.menu-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid #eee;
+  background:white;
+  font-size:22px;
+}
+
+.panel-title{
+  background:#eaf5ff;
+  color:#0b70c9;
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:20px;
+  font-weight:900;
+}
+
+.top-icons{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.icon{
+  width:42px;
+  height:42px;
+  border:1px solid #eee;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#fff;
+}
+
+.profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.profile img{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+.profile strong{
+  display:block;
+  font-size:14px;
+}
+
+.profile small{
+  color:#777;
+}
+
+/* Tabs */
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  margin-bottom:18px;
+}
+
+.tabs button{
+  border:1px solid #eee;
+  background:#fff;
+  padding:11px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+.tabs button.active{
+  background:linear-gradient(90deg,#ff4d00,#ff7a18);
+  color:white;
+}
+
+/* Stats */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+  margin-bottom:18px;
+}
+
+.stat{
+  border:1px solid #eee;
+  border-radius:12px;
+  padding:18px;
+  background:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.04);
+}
+
+.stat .top{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+  color:#666;
+  font-size:13px;
+}
+
+.stat strong{
+  font-size:28px;
+}
+
+.stat small{
+  display:block;
+  margin-top:6px;
+  color:#777;
+}
+
+/* Grid */
+.grid{
+  display:grid;
+  grid-template-columns:1.2fr .9fr;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 4px 14px rgba(0,0,0,.04);
+}
+
+.card h3{
+  margin-bottom:16px;
+}
+
+/* Chart Fake */
+.chart{
+  height:260px;
+  display:flex;
+  align-items:end;
+  gap:18px;
+  border-left:1px solid #eee;
+  border-bottom:1px solid #eee;
+  padding:20px;
+}
+
+.bar{
+  flex:1;
+  background:#0b70c9;
+  border-radius:8px 8px 0 0;
+}
+
+.bar.orange{
+  background:#ff5b12;
+}
+
+/* Table */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid #eee;
+  font-size:14px;
+}
+
+th{
+  color:#666;
+}
+
+.status{
+  color:#0b70c9;
+  font-weight:800;
+}
+
+.rating{
+  color:#ff8a00;
+}
+
+/* Appointments */
+.appointment{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee;
+  padding:14px 0;
+}
+
+.appointment h4{
+  color:#0b70c9;
+}
+
+.appointment p{
+  color:#666;
+  font-size:13px;
+}
+
+.btn{
+  border:0;
+  background:linear-gradient(90deg,#ff4d00,#ff7a18);
+  color:white;
+  padding:9px 16px;
+  border-radius:8px;
+  font-weight:800;
+}
+
+/* Reviews */
+.review{
+  border-bottom:1px solid #eee;
+  padding:13px 0;
+}
+
+.review p{
+  margin-bottom:6px;
+}
+
+.stars{
+  color:#ff8a00;
+}
+
+/* Responsive */
+@media(max-width:1000px){
+  .layout{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    position:relative;
+  }
+
+  .stats,
+  .tabs,
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:600px){
+  .main{
+    padding:16px;
+  }
+
+  .topbar,
+  .top-icons,
+  .appointment{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .logo-main{
+    font-size:38px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <div>
+      <div class="logo">
+        <div class="logo-main">
+          <span class="orange">Pet</span><span class="blue">Pal</span>
+        </div>
+        <small>— Your Pet's Best Friend —</small>
+      </div>
+
+      <nav class="menu">
+        <a class="active" href="#">🐾 Dashboard</a>
+        <a href="#">📅 Appointments</a>
+        <a href="#">🐶 Patients</a>
+        <a href="#">📋 Medical Records</a>
+        <a href="#">💬 Messages</a>
+      </nav>
+    </div>
+
+    <div class="logout">
+      <a href="login.html">Logout</a>
+      <span style="font-size:34px;color:#0b70c9">🐾</span>
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="left-top">
+       
+        <div class="panel-title">Doctor Panel</div>
+      </div>
+
+      <div class="top-icons">
+        <div class="icon">🔍</div>
+        <div class="icon">🔔</div>
+        <div class="icon">✉️</div>
+
+        <div class="profile">
+          <img src="https://i.pravatar.cc/80?img=12" alt="">
+          <div>
+            <strong>Dr. Ahmad Saeed</strong>
+            <small>Veterinary Doctor</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    
+
+    <section class="stats">
+      <div class="stat">
+        <div class="top">📅 Today's Appointments</div>
+        <strong>12</strong>
+        <small>+8% from yesterday</small>
+      </div>
+
+      <div class="stat">
+        <div class="top">🐾 Total Patients</div>
+        <strong>248</strong>
+        <small>+15 this month</small>
+      </div>
+
+      <div class="stat">
+        <div class="top">⭐ Avg. Rating</div>
+        <strong>4.8</strong>
+        <small>+0.3 from last month</small>
+      </div>
+
+      <div class="stat">
+        <div class="top">📋 Pending Records</div>
+        <strong>7</strong>
+        <small>Need update</small>
+      </div>
+
+      <div class="stat">
+        <div class="top">💬 New Messages</div>
+        <strong>18</strong>
+        <small>5 urgent</small>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Appointments Over Time</h3>
+        <div class="chart">
+          <div class="bar" style="height:35%"></div>
+          <div class="bar orange" style="height:45%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar orange" style="height:50%"></div>
+          <div class="bar" style="height:65%"></div>
+          <div class="bar orange" style="height:80%"></div>
+          <div class="bar" style="height:72%"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Top Treatments</h3>
+        <table>
+          <tr>
+            <th>Treatment</th>
+            <th>Cases</th>
+          </tr>
+          <tr>
+            <td>Vaccination</td>
+            <td>82</td>
+          </tr>
+          <tr>
+            <td>General Checkup</td>
+            <td>67</td>
+          </tr>
+          <tr>
+            <td>Dental Care</td>
+            <td>41</td>
+          </tr>
+          <tr>
+            <td>Surgery Follow-up</td>
+            <td>28</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Today Appointments</h3>
+
+        <div class="appointment">
+          <div>
+            <h4>Max - Golden Retriever</h4>
+            <p>Owner: Sara Ahmed · 10:00 AM · Vaccination</p>
+          </div>
+          <button class="btn">View</button>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h4>Luna - Persian Cat</h4>
+            <p>Owner: Omar Khaled · 12:30 PM · General Checkup</p>
+          </div>
+          <button class="btn">View</button>
+        </div>
+
+        <div class="appointment">
+          <div>
+            <h4>Coco - Rabbit</h4>
+            <p>Owner: Mona Ali · 03:00 PM · Follow-up</p>
+          </div>
+          <button class="btn">View</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Reviews</h3>
+
+        <div class="review">
+          <p>"Very professional and kind doctor."</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="review">
+          <p>"Explained everything clearly."</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="review">
+          <p>"Great care for my cat."</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>

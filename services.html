@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPal Services</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+  background:#111;
+  color:#111;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+.page{
+  width:100%;
+  max-width:1050px;
+  min-height:100vh;
+  margin:auto;
+  background:#fff;
+  border-radius:0;
+  padding:18px 22px 28px;
+  position:relative;
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+
+.back{
+  font-size:32px;
+  font-weight:900;
+}
+
+.cart{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  font-size:26px;
+  position:relative;
+}
+
+.cart-count{
+  position:absolute;
+  top:1px;
+  right:1px;
+  background:#ff6b00;
+  color:#fff;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:900;
+}
+
+.logo{
+  text-align:center;
+  line-height:1;
+}
+
+.logo .pets{
+  font-size:30px;
+  display:block;
+  margin-bottom:2px;
+}
+
+.logo h1{
+  font-size:42px;
+  font-weight:900;
+  line-height:.85;
+}
+
+.logo .orange{
+  color:#ff6b00;
+}
+
+.logo .blue{
+  color:#006bd6;
+}
+
+.logo small{
+  display:block;
+  margin-top:5px;
+  color:#333;
+  font-size:13px;
+  font-weight:700;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:22px;
+}
+
+.title h2{
+  font-size:23px;
+  font-weight:900;
+}
+
+.title p{
+  color:#666;
+  font-size:13px;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.service-card{
+  background:#fff;
+  border:1px solid #e8e8e8;
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s;
+  box-shadow:0 4px 14px rgba(0,0,0,.05);
+}
+
+.service-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 22px rgba(0,0,0,.12);
+}
+
+.service-card img{
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  display:block;
+}
+
+.service-info{
+  padding:12px 8px 14px;
+}
+
+.service-info h3{
+  font-size:15px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.service-info p{
+  color:#555;
+  font-size:12px;
+  line-height:1.35;
+}
+
+/* Laptop */
+@media(min-width:900px){
+  .page{
+    margin:24px auto;
+    border-radius:22px;
+    padding:22px 34px 34px;
+  }
+
+  .service-card img{
+    height:160px;
+  }
+
+  .service-info h3{
+    font-size:17px;
+  }
+
+  .service-info p{
+    font-size:13px;
+  }
+}
+
+/* Tablet */
+@media(max-width:899px){
+  .page{
+    max-width:650px;
+  }
+
+  .services-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+/* Mobile */
+@media(max-width:520px){
+  body{
+    background:#fff;
+  }
+
+  .page{
+    max-width:100%;
+    padding:14px 12px 22px;
+  }
+
+  .logo h1{
+    font-size:34px;
+  }
+
+  .logo .pets{
+    font-size:24px;
+  }
+
+  .logo small{
+    font-size:11px;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .service-card img{
+    height:145px;
+  }
+
+  .back{
+    font-size:28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="top">
+    <a href="user-home.html" class="back">‹</a>
+
+    <a href="user-home.html" class="logo">
+      <span class="pets">🐱🐾🐶</span>
+      <h1><span class="orange">Pet</span><span class="blue">Pal</span></h1>
+      <small>Your Pet's Best Friend</small>
+    </a>
+
+    <a href="cart.html" class="cart">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </header>
+
+  <section class="title">
+    <h2>Our Services</h2>
+    <p>Comprehensive care for your beloved pets.</p>
+  </section>
+
+  <section class="services-grid">
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?q=80&w=800">
+      <div class="service-info">
+        <h3>General Checkup</h3>
+        <p>Regular health checkups for pets.</p>
+      </div>
+    </div>
+
+    <div class="service-card" >
+      <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?q=80&w=800">
+      <div class="service-info">
+        <h3>Vaccinations</h3>
+        <p>Keep your pet safe and healthy.</p>
+      </div>
+    </div>
+
+    <div class="service-card" >
+      <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800">
+      <div class="service-info">
+        <h3>Surgery</h3>
+        <p>Advanced surgical procedures.</p>
+      </div>
+    </div>
+
+    <div class="service-card" >
+      <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=800">
+      <div class="service-info">
+        <h3>Dental Care</h3>
+        <p>Keep your pet's teeth clean.</p>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800">
+      <div class="service-info">
+        <h3>Grooming</h3>
+        <p>Bathing, haircuts and nail trimming.</p>
+      </div>
+    </div>
+
+    <div class="service-card" >
+      <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=800">
+      <div class="service-info">
+        <h3>Emergency Care</h3>
+        <p>24/7 emergency veterinary care.</p>
+      </div>
+    </div>
+
+    <div class="service-card" >
+      <img src="https://images.unsplash.com/photo-1579165466741-7f35e4755660?q=80&w=800">
+      <div class="service-info">
+        <h3>Laboratory</h3>
+        <p>Accurate lab tests and diagnostics.</p>
+      </div>
+    </div>
+
+    <div class="service-card" >
+      <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?q=80&w=800">
+      <div class="service-info">
+        <h3>Nutrition</h3>
+        <p>Personalized diet and nutrition plans.</p>
+      </div>
+    </div>
+
+    <div class="service-card" >
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=800">
+      <div class="service-info">
+        <h3>Pet Adoption</h3>
+        <p>Find your new best friend.</p>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const cartCount = localStorage.getItem("cartCount") || 0;
+document.getElementById("cartCount").textContent = cartCount;
+</script>
+
+</body>
+</html>

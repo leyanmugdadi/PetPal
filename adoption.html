@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPal Adoption</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{background:#111;color:#111}
+a{text-decoration:none;color:inherit}
+
+.page{
+  width:100%;
+  max-width:1100px;
+  min-height:100vh;
+  margin:auto;
+  background:#fff;
+  padding:20px;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.back{
+  font-size:32px;
+  font-weight:900;
+}
+
+.logo{
+  text-align:center;
+  font-size:40px;
+  font-weight:900;
+  line-height:1;
+}
+
+.orange{color:#ff6b00}
+.blue{color:#006bd6}
+
+.cart{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  border:1px solid #eee;
+  border-radius:50%;
+  position:relative;
+}
+
+.cart-count{
+  position:absolute;
+  top:-5px;
+  right:-5px;
+  width:18px;
+  height:18px;
+  background:#ff6b00;
+  color:#fff;
+  border-radius:50%;
+  font-size:11px;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+}
+
+.hero{
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.55)),
+    url("https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200") center/cover no-repeat;
+  border-radius:20px;
+  padding:34px;
+  margin-bottom:24px;
+}
+
+.hero h1{
+  font-size:38px;
+  margin-bottom:8px;
+}
+
+.hero h1 span{
+  color:#ff6b00;
+}
+
+.hero p{
+  color:#555;
+  max-width:430px;
+  line-height:1.6;
+}
+
+.pet-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.pet-card{
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 22px rgba(0,0,0,.08);
+}
+
+.pet-card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
+.pet-info{
+  padding:14px;
+}
+
+.pet-info h3{
+  font-size:20px;
+  margin-bottom:5px;
+}
+
+.pet-info p{
+  color:#555;
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+.pet-meta{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:12px 0;
+}
+
+.pet-meta div{
+  background:#f7f7f7;
+  border-radius:9px;
+  padding:8px;
+  font-size:12px;
+}
+
+.pet-meta span{
+  color:#777;
+  display:block;
+}
+
+.adopt-btn{
+  width:100%;
+  height:42px;
+  border:0;
+  border-radius:9px;
+  background:#ff6b00;
+  color:white;
+  font-weight:900;
+  cursor:pointer;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  padding:18px;
+}
+
+.popup.show{
+  display:flex;
+}
+
+.popup-card{
+  width:100%;
+  max-width:430px;
+  background:#fff;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 20px 45px rgba(0,0,0,.3);
+}
+
+.popup-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.popup-head h2{
+  font-size:22px;
+}
+
+.close{
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:#f2f2f2;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.selected{
+  background:#f4f8ff;
+  color:#006bd6;
+  padding:12px;
+  border-radius:12px;
+  font-weight:900;
+  margin-bottom:14px;
+}
+
+.popup-card label{
+  display:block;
+  font-weight:800;
+  margin:12px 0 7px;
+}
+
+.popup-card input,
+.popup-card select,
+.popup-card textarea{
+  width:100%;
+  height:45px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:0 12px;
+  font-size:14px;
+}
+
+.popup-card textarea{
+  height:90px;
+  padding:12px;
+  resize:none;
+}
+
+.submit{
+  width:100%;
+  height:48px;
+  border:0;
+  border-radius:10px;
+  background:#ff6b00;
+  color:#fff;
+  font-weight:900;
+  margin-top:16px;
+  cursor:pointer;
+}
+
+.done{
+  display:none;
+  background:#e9f8ef;
+  color:#15803d;
+  border:1px solid #b7e4c7;
+  padding:12px;
+  border-radius:12px;
+  margin-top:14px;
+  text-align:center;
+  font-weight:900;
+}
+
+@media(min-width:900px){
+  .page{
+    margin:24px auto;
+    border-radius:22px;
+    padding:34px 46px;
+  }
+}
+
+@media(max-width:850px){
+  .page{
+    max-width:650px;
+  }
+
+  .pet-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:520px){
+  body{background:#fff}
+
+  .page{
+    max-width:100%;
+    padding:16px;
+  }
+
+  .logo{
+    font-size:34px;
+  }
+
+  .hero{
+    padding:26px 18px;
+  }
+
+  .hero h1{
+    font-size:30px;
+  }
+
+  .pet-grid{
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .pet-card img{
+    height:125px;
+  }
+
+  .pet-info{
+    padding:10px;
+  }
+
+  .pet-info h3{
+    font-size:15px;
+  }
+
+  .pet-info p{
+    font-size:11px;
+  }
+
+  .pet-meta{
+    grid-template-columns:1fr;
+    font-size:11px;
+  }
+
+  .adopt-btn{
+    height:38px;
+    font-size:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <a href="user-home.html" class="back">‹</a>
+
+    <a href="user-home.html" class="logo">
+      🐱🐾🐶<br>
+      <span class="orange">Pet</span><span class="blue">Pal</span>
+    </a>
+
+    <a href="cart.html" class="cart">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <h1>Adopt Your <span>Best Friend</span></h1>
+    <p>Choose a lovely pet, fill the adoption form, and wait for approval from the PetPal team.</p>
+  </section>
+
+  <section class="pet-grid">
+
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=800">
+      <div class="pet-info">
+        <h3>Buddy</h3>
+        <p>Friendly dog looking for a warm home.</p>
+        <div class="pet-meta">
+          <div><span>Type</span><b>Dog</b></div>
+          <div><span>Age</span><b>2 Years</b></div>
+          <div><span>Gender</span><b>Male</b></div>
+          <div><span>City</span><b>Amman</b></div>
+        </div>
+        <button class="adopt-btn" onclick="openAdopt('Buddy')">Adopt Now</button>
+      </div>
+    </div>
+
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?q=80&w=800">
+      <div class="pet-info">
+        <h3>Luna</h3>
+        <p>Calm cat that loves cuddles.</p>
+        <div class="pet-meta">
+          <div><span>Type</span><b>Cat</b></div>
+          <div><span>Age</span><b>1 Year</b></div>
+          <div><span>Gender</span><b>Female</b></div>
+          <div><span>City</span><b>Irbid</b></div>
+        </div>
+        <button class="adopt-btn" onclick="openAdopt('Luna')">Adopt Now</button>
+      </div>
+    </div>
+
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=800">
+      <div class="pet-info">
+        <h3>Max</h3>
+        <p>Active dog perfect for families.</p>
+        <div class="pet-meta">
+          <div><span>Type</span><b>Dog</b></div>
+          <div><span>Age</span><b>3 Years</b></div>
+          <div><span>Gender</span><b>Male</b></div>
+          <div><span>City</span><b>Zarqa</b></div>
+        </div>
+        <button class="adopt-btn" onclick="openAdopt('Max')">Adopt Now</button>
+      </div>
+    </div>
+
+    <div class="pet-card">
+      <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=800">
+      <div class="pet-info">
+        <h3>Milo</h3>
+        <p>Sweet kitten waiting for adoption.</p>
+        <div class="pet-meta">
+          <div><span>Type</span><b>Cat</b></div>
+          <div><span>Age</span><b>8 Months</b></div>
+          <div><span>Gender</span><b>Male</b></div>
+          <div><span>City</span><b>Amman</b></div>
+        </div>
+        <button class="adopt-btn" onclick="openAdopt('Milo')">Adopt Now</button>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<div class="popup" id="adoptPopup">
+  <div class="popup-card">
+
+    <div class="popup-head">
+      <h2>Adoption Form</h2>
+      <button class="close" onclick="closeAdopt()">×</button>
+    </div>
+
+    <div class="selected" id="selectedPet">Pet: Buddy</div>
+
+    <label>Full Name</label>
+    <input id="fullName" placeholder="Enter your full name">
+
+    <label>Phone Number</label>
+    <input id="phone" placeholder="07XXXXXXXX">
+
+    <label>City</label>
+    <select id="city">
+      <option value="">Select city</option>
+      <option>Amman</option>
+      <option>Irbid</option>
+      <option>Zarqa</option>
+      <option>Aqaba</option>
+    </select>
+
+    <label>Do you have other pets?</label>
+    <select id="otherPets">
+      <option value="">Select answer</option>
+      <option>Yes</option>
+      <option>No</option>
+    </select>
+
+    <label>Why do you want to adopt?</label>
+    <textarea id="reason" placeholder="Write your reason..."></textarea>
+
+    <button class="submit" onclick="submitAdoption()">Submit Adoption Request</button>
+
+    <div class="done" id="doneMsg">
+      ✅ Done! Your adoption request has been submitted.
+    </div>
+
+  </div>
+</div>
+
+<script>
+let selectedPet = "";
+
+document.getElementById("cartCount").textContent =
+  localStorage.getItem("cartCount") || 0;
+
+function openAdopt(petName){
+  selectedPet = petName;
+  document.getElementById("selectedPet").textContent = "Pet: " + petName;
+  document.getElementById("adoptPopup").classList.add("show");
+  document.getElementById("doneMsg").style.display = "none";
+}
+
+function closeAdopt(){
+  document.getElementById("adoptPopup").classList.remove("show");
+}
+
+function submitAdoption(){
+  const fullName = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const city = document.getElementById("city").value;
+  const otherPets = document.getElementById("otherPets").value;
+  const reason = document.getElementById("reason").value.trim();
+
+  if(!fullName || !phone || !city || !otherPets || !reason){
+    alert("Please fill all fields.");
+    return;
+  }
+
+  const request = {
+    pet:selectedPet,
+    fullName,
+    phone,
+    city,
+    otherPets,
+    reason,
+    status:"Pending",
+    createdAt:new Date().toLocaleString()
+  };
+
+  localStorage.setItem("latestAdoptionRequest", JSON.stringify(request));
+
+  document.getElementById("doneMsg").style.display = "block";
+
+  setTimeout(()=>{
+    closeAdopt();
+  },1500);
+}
+
+document.getElementById("adoptPopup").addEventListener("click",function(e){
+  if(e.target === this){
+    closeAdopt();
+  }
+});
+</script>
+
+</body>
+</html>

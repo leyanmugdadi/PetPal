@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetPal Register</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Tahoma,sans-serif}
+body{min-height:100vh;background:#f4f0e8;padding:18px;color:#213018}
+.main-page{width:100%;max-width:1120px;margin:auto;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.15);display:grid;grid-template-columns:38% 62%;direction:ltr}
+.left-img{background:url("register-pets.jpg") center/cover no-repeat;min-height:760px}
+.right-area{direction:rtl;padding:28px;background:#fff}.hidden{display:none!important}.card,.wizard{max-width:850px;margin:auto}.logo{text-align:center;font-size:44px;margin-bottom:8px}h1{text-align:center;font-size:30px;color:#1c2b16;margin-bottom:8px}.sub{text-align:center;color:#9aa48d;margin-bottom:25px}label{display:block;font-weight:800;color:#4d5b3a;margin:14px 0 7px}input,select,textarea{width:100%;height:54px;border:1px solid #dce8d2;background:#f7fcf3;border-radius:14px;padding:0 15px;font-size:16px;outline:none;color:#26351d}textarea{height:115px;padding:15px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#34752b;box-shadow:0 0 0 3px rgba(52,117,43,.12)}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.section-title{margin-bottom:28px}.section-title h2{font-size:28px;color:#1c2b16;margin-bottom:7px}.section-title p{color:#a1a895;font-size:16px}.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}.role-card{border:1px solid #dce8d2;background:#f7fcf3;border-radius:16px;padding:17px 8px;text-align:center;cursor:pointer;font-weight:900;transition:.2s}.role-card.active{background:#eaf5e3;border-color:#34752b;color:#34752b;box-shadow:0 0 0 2px rgba(52,117,43,.18)}.btn{height:58px;border:0;border-radius:15px;background:#34752b;color:white;font-size:19px;font-weight:900;cursor:pointer;padding:0 24px}.btn:hover{filter:brightness(.95)}.btn.orange{background:#ff7900}.btn.white{background:white;color:#4d5b3a;border:1px solid #ddd}.actions{display:grid;grid-template-columns:1fr 150px;gap:12px;margin-top:28px}.bottom{text-align:center;margin-top:20px;color:#666}.bottom a{color:#0067d8;font-weight:800;text-decoration:none}.wizard{background:#fff;border-radius:24px;overflow:hidden}.wizard-top{background:#f4fbef;padding:24px 22px;border-radius:22px 22px 0 0}.step-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.step-head h2{font-size:28px;color:#1c2b16}.step-count{color:#738260;font-weight:900}.progress{display:grid;align-items:center}.progress.clinic,.progress.store{grid-template-columns:repeat(5,1fr)}.progress.doctor{grid-template-columns:repeat(4,1fr)}.progress.user{grid-template-columns:repeat(3,1fr)}.progress.admin{grid-template-columns:repeat(2,1fr)}.progress-item{text-align:center;position:relative;color:#829075;font-weight:800}.progress-item::before{content:"";position:absolute;top:17px;right:50%;width:100%;height:3px;background:#b8d6aa;z-index:0}.progress-item:first-child::before{display:none}.circle{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #d6e3d0;margin:auto;display:grid;place-items:center;position:relative;z-index:1}.progress-item.active .circle,.progress-item.done .circle{background:#34752b;color:white;border-color:#34752b;box-shadow:0 6px 15px rgba(52,117,43,.28)}.progress-item span{display:block;margin-top:7px;font-size:14px}.step-body{padding:45px 30px}.upload-box{background:#f7fcf3;border:2px dashed #cbdcbc;border-radius:18px;min-height:150px;display:grid;place-items:center;text-align:center;margin-bottom:20px;cursor:pointer;padding:20px}.upload-box input{display:none}.upload-box strong{display:block;font-size:19px;margin:8px 0}.upload-box small{color:#9aa48d}.file-name{color:#34752b;font-weight:800;font-size:13px;margin-top:8px}.choice-card,.service-card,.plan-card,.pet-card{background:#f7fcf3;border:1px solid #dce8d2;border-radius:18px;padding:20px;text-align:center;cursor:pointer;font-weight:800;transition:.2s}.choice-card.active,.service-card.active,.plan-card.active,.pet-card.active{background:#eaf5e3;border:2px solid #34752b}.icon{font-size:32px;margin-bottom:8px}.days{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}.day{border:1px solid #dce8d2;background:white;border-radius:11px;padding:10px 18px;cursor:pointer;font-weight:900}.day.active{background:#34752b;color:white}.review-box{background:#f4fbef;border-radius:16px;padding:18px;margin-bottom:15px}.review-box h3{margin-bottom:10px;color:#34752b}.review-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dce8d2;padding:10px 0}.note{background:#fff8e8;border:1px solid #f1dfb5;color:#7a5a13;border-radius:14px;padding:16px;margin:20px 0}.info{background:#eaf4ff;border:1px solid #cfe4ff;color:#35658f;border-radius:14px;padding:16px;margin:20px 0}.check{display:flex;gap:10px;align-items:flex-start;color:#666;margin-top:15px}.check input{width:auto;height:auto;margin-top:4px}
+.invalid-field{
+  border-color:#d93025!important;
+  background:#fff5f5!important;
+  box-shadow:0 0 0 3px rgba(217,48,37,.12)!important;
+}
+.validation-msg{
+  background:#fff0f0;
+  border:1px solid #ffc6c6;
+  color:#b42318;
+  border-radius:14px;
+  padding:12px 14px;
+  margin:14px 0;
+  font-weight:800;
+}
+@media(max-width:850px){body{padding:10px}.main-page{grid-template-columns:1fr}.left-img{min-height:240px}.right-area{padding:18px}.grid-2,.grid-3,.grid-4,.roles,.actions{grid-template-columns:1fr}.step-body{padding:30px 16px}.step-head{display:block;text-align:center}.step-head h2{font-size:22px;margin-bottom:10px}.progress{font-size:12px}.circle{width:32px;height:32px}.progress-item::before{top:15px}}
+</style>
+</head>
+<body>
+<div class="main-page"><div class="left-img"></div><div class="right-area">
+<div id="registerHome" class="card"><div class="logo">🐾</div><h1>Create Account</h1><p class="sub">Choose your account type</p><div class="roles"><div class="role-card active" onclick="showRole('user',this)">👤<br>User</div><div class="role-card" onclick="showRole('clinic',this)">🏥<br>Clinic</div><div class="role-card" onclick="showRole('doctor',this)">👨‍⚕️<br>Doctor</div><div class="role-card" onclick="showRole('store',this)">🏪<br>Store</div><div class="role-card" onclick="showRole('admin',this)">🛡️<br>Admin</div></div><div id="rolePreview"><label>Full Name</label><input placeholder="Enter your full name"><label>Email Address</label><input type="email" placeholder="Enter your email"><label>Password</label><input type="password" placeholder="Create password"><label>Confirm Password</label><input type="password" placeholder="Confirm password"></div><div class="actions"><button class="btn orange" onclick="startRegister()">Continue</button><button class="btn white" onclick="location.href='index.html'">Login</button></div></div>
+
+<div id="userRegister" class="wizard hidden"><div class="wizard-top"><div class="step-head"><h2>👤 User Registration</h2><div class="step-count">Step 1 of 3</div></div><div class="progress user"><div class="progress-item active"><div class="circle">1</div><span>Account</span></div><div class="progress-item"><div class="circle">2</div><span>Profile</span></div><div class="progress-item"><div class="circle">3</div><span>Pets</span></div></div></div><div class="step-body"><div class="section-title"><h2>Account Information</h2><p>Create your account</p></div><label>Full Name</label><input placeholder="Ahmad Mohammad"><label>Email</label><input type="email" placeholder="example@email.com"><label>Password</label><input type="password" placeholder="********"><label>Confirm Password</label><input type="password" placeholder="********"><div class="grid-2"><div><label>Date Of Birth</label><input type="date"></div><div><label>Gender</label><select><option>Select Gender</option><option>Male</option><option>Female</option></select></div></div><div class="actions"><button class="btn" onclick="nextUserStep(2)">Next →</button><button class="btn white" onclick="backHome()">Back</button></div></div></div>
+<div id="userStep2" class="wizard hidden"><div class="wizard-top"><div class="step-head"><h2>👤 User Registration</h2><div class="step-count">Step 2 of 3</div></div><div class="progress user"><div class="progress-item done"><div class="circle">✓</div><span>Account</span></div><div class="progress-item active"><div class="circle">2</div><span>Profile</span></div><div class="progress-item"><div class="circle">3</div><span>Pets</span></div></div></div><div class="step-body"><div class="section-title"><h2>Profile Information</h2><p>Personal profile details</p></div><label>Phone Number</label><input placeholder="07XXXXXXXX"><div class="grid-2"><div><label>City</label><select><option>Choose City</option><option>Amman</option><option>Irbid</option><option>Zarqa</option></select></div><div><label>Area</label><input placeholder="Neighborhood"></div></div><label>Profile Image</label><label class="upload-box"><input type="file" accept="image/*"><div>📸<strong>Upload Image</strong><small>PNG - JPG</small><div class="file-name"></div></div></label><div class="actions"><button class="btn" onclick="nextUserStep(3)">Next →</button><button class="btn white" onclick="backUser1()">Back</button></div></div></div>
+<div id="userStep3" class="wizard hidden"><div class="wizard-top"><div class="step-head"><h2>👤 User Registration</h2><div class="step-count">Step 3 of 3</div></div><div class="progress user"><div class="progress-item done"><div class="circle">✓</div><span>Account</span></div><div class="progress-item done"><div class="circle">✓</div><span>Profile</span></div><div class="progress-item active"><div class="circle">3</div><span>Pets</span></div></div></div><div class="step-body"><div class="section-title"><h2>Add Pets (Optional)</h2><p>You can skip this step</p></div><div class="note">Add your pets now or later from your profile.</div><div class="grid-3"><div class="pet-card">🐶<br>Dog</div><div class="pet-card">🐱<br>Cat</div><div class="pet-card">🐦<br>Bird</div></div><label>Pet Image</label><label class="upload-box"><input type="file" accept="image/*"><div>🐾<strong>Upload Pet Image</strong><small>PNG - JPG</small><div class="file-name"></div></div></label><div class="actions"><button class="btn orange" onclick="finishUser()">Finish Registration</button><button class="btn white" onclick="backUser2()">Back</button></div></div></div>
+
+<div id="clinicRegister" class="wizard hidden"><div class="wizard-top"><div class="step-head"><h2>🏥 تسجيل عيادة جديدة</h2><div class="step-count" id="clinicCount">الخطوة 1 من 5</div></div><div class="progress clinic" id="clinicProgress"><div class="progress-item active"><div class="circle">1</div><span>العيادة</span></div><div class="progress-item"><div class="circle">2</div><span>الجدول</span></div><div class="progress-item"><div class="circle">3</div><span>الاشتراك</span></div><div class="progress-item"><div class="circle">4</div><span>الوثائق</span></div><div class="progress-item"><div class="circle">5</div><span>المدير</span></div></div></div>
+<div class="step-body clinic-step"><div class="section-title"><h2>معلومات العيادة</h2><p>هذه المعلومات ستظهر للمستخدمين في صفحة العيادة</p></div><label>اسم العيادة *</label><input placeholder="مثال: عيادة الأمانة البيطرية"><div class="grid-2"><div><label>نوع العيادة *</label><select><option>اختر النوع...</option><option>عيادة عامة</option><option>عيادة طوارئ</option><option>مستشفى بيطري</option></select></div><div><label>المدينة *</label><select><option>اختر المدينة...</option><option>عمّان</option><option>إربد</option><option>الزرقاء</option></select></div></div><label>العنوان التفصيلي *</label><input placeholder="اسم الشارع، المنطقة، المبنى..."><div class="grid-2"><div><label>رقم الهاتف *</label><input placeholder="06-XXXXXXX"></div><div><label>البريد الإلكتروني *</label><input type="email" placeholder="clinic@waffy.jo"></div></div><label>الموقع على الخريطة</label><div class="upload-box">📍<strong>اضغط لتحديد الموقع</strong><small>حدد موقعك بدقة ليظهر للمستخدمين</small></div><label>وصف العيادة</label><textarea placeholder="اكتب وصفاً مختصراً عن خدماتك وتخصصاتك..."></textarea></div>
+<div class="step-body clinic-step hidden"><div class="section-title"><h2>ساعات العمل والخدمات</h2><p>حدد متى تكون متاحاً وماذا تقدم</p></div><label>أيام العمل *</label><div class="days"><button type="button" class="day active">الأحد</button><button type="button" class="day active">الإثنين</button><button type="button" class="day active">الثلاثاء</button><button type="button" class="day active">الأربعاء</button><button type="button" class="day active">الخميس</button><button type="button" class="day">الجمعة</button><button type="button" class="day">السبت</button></div><div class="grid-2"><div><label>وقت الفتح *</label><input type="time" value="09:00"></div><div><label>وقت الإغلاق *</label><input type="time" value="18:00"></div></div><div class="note">🚨 خدمة طوارئ — متاح للحالات الطارئة خارج أوقات العمل</div><label>الخدمات المتاحة *</label><div class="grid-3"><div class="service-card active"><div class="icon">💉</div>تطعيمات</div><div class="service-card active"><div class="icon">🔬</div>فحص عام</div><div class="service-card"><div class="icon">🦴</div>جراحة</div><div class="service-card"><div class="icon">🧪</div>تحاليل</div><div class="service-card"><div class="icon">✂️</div>تجميل</div><div class="service-card"><div class="icon">🦷</div>طب أسنان</div><div class="service-card"><div class="icon">🚨</div>طوارئ</div><div class="service-card"><div class="icon">🏠</div>زيارة منزلية</div><div class="service-card"><div class="icon">🩻</div>أشعة X</div></div><label>صور العيادة</label><label class="upload-box"><input type="file" multiple accept="image/*"><div>🖼️<strong>ارفع صور العيادة</strong><small>حتى 5 صور</small><div class="file-name"></div></div></label></div>
+<div class="step-body clinic-step hidden"><div class="section-title"><h2>اختر خطة اشتراكك</h2><p>يمكنك تغيير الخطة في أي وقت من داشبوردك</p></div><div class="grid-3"><div class="plan-card"><div class="icon">🌱</div><h3>مجاني</h3><h2>0 د.أ</h2><p>عمولة 15%</p></div><div class="plan-card active"><div class="icon">⭐</div><h3>أساسي</h3><h2>25 د.أ</h2><p>عمولة 8%</p></div><div class="plan-card"><div class="icon">🚀</div><h3>احترافي</h3><h2>60 د.أ</h2><p>عمولة 3%</p></div></div><label>طريقة الدفع</label><select><option>بطاقة ائتمان / Visa / Mastercard</option><option>Waffy Wallet</option></select><label>رقم البطاقة</label><input placeholder="XXXX XXXX XXXX XXXX"><div class="grid-2"><div><label>تاريخ الانتهاء</label><input placeholder="MM / YY"></div><div><label>CVV</label><input placeholder="XXX"></div></div></div>
+<div class="step-body clinic-step hidden"><div class="section-title"><h2>الوثائق الرسمية</h2><p>مطلوبة للتحقق من العيادة</p></div><label>رخصة البلدية *</label><label class="upload-box"><input type="file" accept=".pdf,image/*"><div>🏛️<strong>رفع رخصة البلدية</strong><small>PDF, JPG, PNG</small><div class="file-name"></div></div></label><label>رخصة مزاولة المهنة البيطرية *</label><label class="upload-box"><input type="file" accept=".pdf,image/*"><div>⚕️<strong>رفع رخصة المزاولة</strong><small>PDF, JPG, PNG</small><div class="file-name"></div></div></label><label>هوية مدير العيادة *</label><label class="upload-box"><input type="file" accept="image/*"><div>🪪<strong>صورة الهوية الوطنية</strong><small>JPG, PNG</small><div class="file-name"></div></div></label><label>شعار العيادة</label><label class="upload-box"><input type="file" accept="image/*,.svg"><div>🎨<strong>رفع شعار العيادة اختياري</strong><small>PNG, SVG</small><div class="file-name"></div></div></label></div>
+<div class="step-body clinic-step hidden"><div class="section-title"><h2>معلوماتك الشخصية</h2><p>ستكون هذه بيانات دخولك كمدير للعيادة</p></div><div class="grid-2"><div><label>الاسم الكامل *</label><input placeholder="الاسم الثلاثي"></div><div><label>رقم الهاتف *</label><input placeholder="07XXXXXXXX"></div></div><label>البريد الإلكتروني *</label><input type="email" placeholder="manager@clinic.jo"><div class="grid-2"><div><label>كلمة المرور *</label><input type="password" placeholder="8 أحرف على الأقل"></div><div><label>تأكيد كلمة المرور *</label><input type="password" placeholder="أعد الكتابة"></div></div><h2 style="margin:30px 0 18px">📋 مراجعة بياناتك</h2><div class="review-box"><h3>🏥 العيادة</h3><div class="review-row"><span>الاسم</span><b>عيادة الأمانة البيطرية</b></div><div class="review-row"><span>المدينة</span><b>عمّان</b></div></div><div class="review-box"><h3>💳 الاشتراك</h3><div class="review-row"><span>الخطة</span><b>أساسي — 25 د.أ/شهر</b></div></div></div><div class="actions"><button class="btn" onclick="nextClinic()">التالي ←</button><button class="btn white" onclick="prevClinic()">السابق ←</button></div></div>
+
+<div id="doctorRegister" class="wizard hidden"><div class="wizard-top"><div class="step-head"><h2>👨‍⚕️ تسجيل طبيب جديد</h2><div class="step-count" id="doctorCount">الخطوة 1 من 4</div></div><div class="progress doctor" id="doctorProgress"><div class="progress-item active"><div class="circle">1</div><span>كود الدعوة</span></div><div class="progress-item"><div class="circle">2</div><span>معلوماتي</span></div><div class="progress-item"><div class="circle">3</div><span>التخصص</span></div><div class="progress-item"><div class="circle">4</div><span>الوثائق</span></div></div></div>
+<div class="step-body doctor-step"><div class="upload-box" style="border-style:solid"><div><div style="font-size:42px">🔑</div><strong>كود دعوة العيادة</strong><small>اطلب من مدير عيادتك إرسال كود الدعوة الخاص بك</small><div class="grid-2" style="margin-top:22px"><input placeholder="WAFFY-DR-XXXX"><button class="btn" type="button">تحقق ✓</button></div><div class="info">✅ تم التحقق! أنت مدعو للانضمام إلى عيادة الأمانة البيطرية</div></div></div><div class="note">💡 كود الدعوة يضمن أن الطبيب تابع لعيادة حقيقية.</div></div>
+<div class="step-body doctor-step hidden"><div class="section-title"><h2>معلوماتك الشخصية</h2><p>المعلومات الأساسية التي ستظهر في ملفك الطبي</p></div><div class="grid-2"><div><label>الاسم الكامل *</label><input placeholder="د. الاسم الكامل"></div><div><label>رقم الهاتف *</label><input placeholder="07XXXXXXXX"></div></div><label>البريد الإلكتروني *</label><input type="email" placeholder="doctor@waffy.jo"><div class="grid-2"><div><label>كلمة المرور *</label><input type="password" placeholder="8 أحرف على الأقل"></div><div><label>تأكيد كلمة المرور *</label><input type="password" placeholder="أعد الكتابة"></div></div><label>صورة شخصية احترافية</label><label class="upload-box"><input type="file" accept="image/*"><div>👤<strong>رفع صورة شخصية</strong><small>JPG, PNG</small><div class="file-name"></div></div></label></div>
+<div class="step-body doctor-step hidden"><div class="section-title"><h2>المعلومات المهنية</h2><p>تساعد المستخدمين في اختيار الطبيب المناسب</p></div><div class="grid-2"><div><label>التخصص الرئيسي *</label><select><option>اختر التخصص...</option><option>طب عام للحيوانات</option><option>جراحة بيطرية</option><option>طب الطيور</option><option>طب الأسنان البيطري</option></select></div><div><label>سنوات الخبرة *</label><select><option>أقل من سنة</option><option>1 - 3 سنوات</option><option>4 - 7 سنوات</option><option>أكثر من 7 سنوات</option></select></div></div><label>المؤهل العلمي *</label><input placeholder="بكالوريوس طب بيطري - جامعة الأردن"><label>الشهادات والدورات</label><textarea placeholder="شهادة جراحة متقدمة..."></textarea><label>أيام العمل في العيادة *</label><div class="days"><button type="button" class="day active">الأحد</button><button type="button" class="day active">الإثنين</button><button type="button" class="day active">الثلاثاء</button><button type="button" class="day active">الأربعاء</button><button type="button" class="day active">الخميس</button><button type="button" class="day">الجمعة</button></div><div class="grid-2"><div><label>وقت بدء الدوام</label><input type="time" value="09:00"></div><div><label>وقت انتهاء الدوام</label><input type="time" value="17:00"></div></div><label>نبذة شخصية</label><textarea placeholder="اكتب نبذة مختصرة عن نفسك وخبراتك..."></textarea></div>
+<div class="step-body doctor-step hidden"><div class="section-title"><h2>الوثائق الرسمية</h2><p>لضمان موثوقية الأطباء على المنصة</p></div><label>رخصة مزاولة المهنة البيطرية *</label><label class="upload-box"><input type="file" accept=".pdf,image/*"><div>⚕️<strong>رفع رخصة المزاولة</strong><small>PDF, JPG, PNG</small><div class="file-name"></div></div></label><label>الهوية الوطنية *</label><label class="upload-box"><input type="file" accept="image/*"><div>🪪<strong>صورة الهوية الوطنية</strong><small>JPG, PNG</small><div class="file-name"></div></div></label><label>الشهادة الجامعية</label><label class="upload-box"><input type="file" accept=".pdf,image/*"><div>🎓<strong>رفع الشهادة الجامعية اختياري</strong><small>PDF, JPG, PNG</small><div class="file-name"></div></div></label><div class="review-box"><h3>👨‍⚕️ ملخص طلبك</h3><div class="review-row"><span>العيادة</span><b>عيادة الأمانة البيطرية ✅</b></div></div></div><div class="actions"><button class="btn" onclick="nextDoctor()">التالي ←</button><button class="btn white" onclick="prevDoctor()">السابق ←</button></div></div>
+
+<div id="storeRegister" class="wizard hidden"><div class="wizard-top"><div class="step-head"><h2>🏪 تسجيل متجر جديد</h2><div class="step-count" id="storeCount">الخطوة 1 من 5</div></div><div class="progress store" id="storeProgress"><div class="progress-item active"><div class="circle">1</div><span>المتجر</span></div><div class="progress-item"><div class="circle">2</div><span>المنتجات</span></div><div class="progress-item"><div class="circle">3</div><span>الاشتراك</span></div><div class="progress-item"><div class="circle">4</div><span>الوثائق</span></div><div class="progress-item"><div class="circle">5</div><span>المدير</span></div></div></div>
+<div class="step-body store-step"><div class="section-title"><h2>معلومات المتجر</h2><p>أدخل البيانات الأساسية للمتجر</p></div><label>اسم المتجر *</label><input placeholder="مثال: Pet Land Store"><div class="grid-2"><div><label>نوع المتجر *</label><select><option>متجر مستلزمات حيوانات</option><option>متجر طعام حيوانات</option><option>صيدلية بيطرية</option></select></div><div><label>المدينة *</label><select><option>عمّان</option><option>إربد</option><option>الزرقاء</option></select></div></div><label>العنوان التفصيلي *</label><input placeholder="المنطقة، الشارع، رقم المبنى"><div class="grid-2"><div><label>رقم الهاتف *</label><input placeholder="07XXXXXXXX"></div><div><label>البريد الإلكتروني *</label><input type="email" placeholder="store@petpal.com"></div></div><label>وصف المتجر</label><textarea placeholder="اكتب وصفاً مختصراً عن المتجر والمنتجات..."></textarea></div>
+<div class="step-body store-step hidden"><div class="section-title"><h2>المنتجات والخدمات</h2><p>حدد نوع المنتجات التي يوفرها المتجر</p></div><label>تصنيفات المنتجات *</label><div class="grid-3"><div class="service-card active"><div class="icon">🍖</div>طعام</div><div class="service-card active"><div class="icon">🧸</div>ألعاب</div><div class="service-card"><div class="icon">🛏️</div>أسرّة</div><div class="service-card"><div class="icon">💊</div>أدوية</div><div class="service-card"><div class="icon">🧴</div>عناية</div><div class="service-card"><div class="icon">🦮</div>إكسسوارات</div></div><label>طرق الدفع المقبولة</label><div class="grid-3"><div class="choice-card active">💵<br>Cash</div><div class="choice-card active">💳<br>Visa</div><div class="choice-card">👛<br>Wallet</div></div><label>صور المتجر</label><label class="upload-box"><input type="file" multiple accept="image/*"><div>🖼️<strong>ارفع صور المتجر</strong><small>يمكنك اختيار أكثر من صورة</small><div class="file-name"></div></div></label></div>
+<div class="step-body store-step hidden"><div class="section-title"><h2>اختر خطة الاشتراك</h2><p>اختر الخطة المناسبة لمتجرك</p></div><div class="grid-3"><div class="plan-card"><div class="icon">🌱</div><h3>مجاني</h3><h2>0 د.أ</h2><p>عمولة 15%</p></div><div class="plan-card active"><div class="icon">⭐</div><h3>أساسي</h3><h2>20 د.أ</h2><p>عمولة 8%</p></div><div class="plan-card"><div class="icon">🚀</div><h3>احترافي</h3><h2>50 د.أ</h2><p>عمولة 3%</p></div></div><label>طريقة الدفع</label><select><option>بطاقة ائتمان / Visa / Mastercard</option><option>Waffy Wallet</option></select><label>رقم البطاقة</label><input placeholder="XXXX XXXX XXXX XXXX"><div class="grid-2"><div><label>تاريخ الانتهاء</label><input placeholder="MM / YY"></div><div><label>CVV</label><input placeholder="XXX"></div></div></div>
+<div class="step-body store-step hidden"><div class="section-title"><h2>الوثائق الرسمية</h2><p>مطلوبة للتحقق من المتجر</p></div><label>السجل التجاري *</label><label class="upload-box"><input type="file" accept=".pdf,image/*"><div>📄<strong>رفع السجل التجاري</strong><small>PDF, JPG, PNG</small><div class="file-name"></div></div></label><label>رخصة المهن *</label><label class="upload-box"><input type="file" accept=".pdf,image/*"><div>🏛️<strong>رفع رخصة المهن</strong><small>PDF, JPG, PNG</small><div class="file-name"></div></div></label><label>هوية صاحب المتجر *</label><label class="upload-box"><input type="file" accept="image/*"><div>🪪<strong>رفع الهوية الوطنية</strong><small>JPG, PNG</small><div class="file-name"></div></div></label><label>شعار المتجر</label><label class="upload-box"><input type="file" accept="image/*,.svg"><div>🎨<strong>رفع شعار المتجر اختياري</strong><small>PNG, SVG</small><div class="file-name"></div></div></label></div>
+<div class="step-body store-step hidden"><div class="section-title"><h2>معلومات المدير</h2><p>هذه بيانات الدخول الخاصة بصاحب المتجر</p></div><div class="grid-2"><div><label>الاسم الكامل *</label><input placeholder="الاسم الكامل"></div><div><label>رقم الهاتف *</label><input placeholder="07XXXXXXXX"></div></div><label>البريد الإلكتروني *</label><input type="email" placeholder="owner@store.com"><div class="grid-2"><div><label>كلمة المرور *</label><input type="password" placeholder="8 أحرف على الأقل"></div><div><label>تأكيد كلمة المرور *</label><input type="password" placeholder="أعد الكتابة"></div></div><div class="review-box"><h3>🏪 ملخص المتجر</h3><div class="review-row"><span>المتجر</span><b>Pet Land Store</b></div><div class="review-row"><span>الخطة</span><b>أساسي — 20 د.أ</b></div><div class="review-row"><span>الحالة</span><b>بانتظار المراجعة</b></div></div></div><div class="actions"><button class="btn" onclick="nextStore()">التالي ←</button><button class="btn white" onclick="prevStore()">السابق ←</button></div></div>
+
+<div id="adminRegister" class="wizard hidden"><div class="wizard-top"><div class="step-head"><h2>🛡️ Super Admin Register</h2><div class="step-count">Direct Access</div></div><div class="progress admin"><div class="progress-item active"><div class="circle">1</div><span>Admin</span></div><div class="progress-item"><div class="circle">2</div><span>Dashboard</span></div></div></div><div class="step-body"><div class="section-title"><h2>Admin Information</h2><p>Enter admin data then go directly to dashboard</p></div><label>Admin Full Name</label><input placeholder="Daniel Carter"><label>Admin Email</label><input type="email" placeholder="admin@petpal.com"><label>Password</label><input type="password" placeholder="Enter password"><label>Confirm Password</label><input type="password" placeholder="Confirm password"><div class="actions"><button class="btn orange" onclick="finishAdmin()">Register Admin</button><button class="btn white" onclick="backHome()">Back</button></div></div></div>
+
+</div></div>
+<script>
+let selectedRole='user';
+
+const redirects = {
+  user: 'user-home.html',
+  clinic: 'clinic-dashboard.html',
+  doctor: 'doctor-dashboard.html',
+  store: 'store-dashboard.html',
+  admin: 'super-admin-dashboard.html'
+};
+
+function hideAll(){
+  ['registerHome','userRegister','userStep2','userStep3','clinicRegister','doctorRegister','storeRegister','adminRegister']
+  .forEach(id=>document.getElementById(id).classList.add('hidden'));
+}
+
+function showRole(role,el){
+  selectedRole=role;
+  document.querySelectorAll('.role-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+
+  const p=document.getElementById('rolePreview');
+
+  if(role==='user'){
+    p.innerHTML=`
+      <label>Full Name</label>
+      <input placeholder="Enter your full name">
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email">
+      <label>Password</label>
+      <input type="password" placeholder="Create password">
+      <label>Confirm Password</label>
+      <input type="password" placeholder="Confirm password">
+    `;
+  }else if(role==='admin'){
+    p.innerHTML=`
+      <label>Admin Full Name</label>
+      <input placeholder="Daniel Carter">
+      <label>Admin Email</label>
+      <input type="email" placeholder="admin@petpal.com">
+      <label>Password</label>
+      <input type="password" placeholder="Enter password">
+      <label>Confirm Password</label>
+      <input type="password" placeholder="Confirm password">
+      <div class="info">بعد تسجيل الأدمن سيتم نقلك إلى: <b>${redirects.admin}</b></div>
+    `;
+  }else{
+    let txt =
+      role==='clinic' ? `سيتم فتح خطوات تسجيل العيادة وبعد الانتهاء يتم نقلك إلى: <b>${redirects.clinic}</b>` :
+      role==='doctor' ? `سيتم فتح خطوات تسجيل الطبيب وبعد الانتهاء يتم نقلك إلى: <b>${redirects.doctor}</b>` :
+      `سيتم فتح خطوات تسجيل المتجر وبعد الانتهاء يتم نقلك إلى: <b>${redirects.store}</b>`;
+    p.innerHTML=`<div class="info">${txt}</div>`;
+  }
+}
+
+function showValidationMessage(container, msg){
+  const old = container.querySelector('.validation-msg');
+  if(old) old.remove();
+
+  const div = document.createElement('div');
+  div.className = 'validation-msg';
+  div.textContent = msg;
+
+  const sectionTitle = container.querySelector('.section-title');
+  if(sectionTitle){
+    sectionTitle.insertAdjacentElement('afterend', div);
+  }else{
+    container.prepend(div);
+  }
+}
+
+function isOptionalField(field){
+  const box = field.closest('.upload-box');
+  const fieldArea = box || field.parentElement || field;
+  const text = fieldArea.innerText || '';
+  return text.includes('Optional') || text.includes('اختياري') || text.includes('skip') || text.includes('تخطي');
+}
+
+function isBadSelect(field){
+  if(field.tagName !== 'SELECT') return false;
+  const selectedText = field.options[field.selectedIndex]?.text?.trim() || '';
+  return selectedText === '' ||
+         selectedText.includes('اختر') ||
+         selectedText.includes('Choose') ||
+         selectedText.includes('Select');
+}
+
+function validateStep(container){
+  if(!container) return true;
+
+  let valid = true;
+  let firstInvalid = null;
+
+  container.querySelectorAll('.invalid-field').forEach(el=>el.classList.remove('invalid-field'));
+  const oldMsg = container.querySelector('.validation-msg');
+  if(oldMsg) oldMsg.remove();
+
+  const fields = container.querySelectorAll('input, select, textarea');
+
+  fields.forEach(field=>{
+    if(field.disabled || field.type === 'button' || field.type === 'submit') return;
+    if(isOptionalField(field)) return;
+
+    let empty = false;
+
+    if(field.type === 'file'){
+      empty = field.files.length === 0;
+    }else if(field.tagName === 'SELECT'){
+      empty = isBadSelect(field);
+    }else{
+      empty = field.value.trim() === '';
+    }
+
+    if(empty){
+      valid = false;
+      field.classList.add('invalid-field');
+      if(!firstInvalid) firstInvalid = field;
+    }
+  });
+
+  /* Password confirmation check inside the same step */
+  const passFields = Array.from(fields).filter(f => f.type === 'password' && !isOptionalField(f));
+  if(passFields.length >= 2){
+    const pass = passFields[0].value.trim();
+    const confirm = passFields[1].value.trim();
+    if(pass && confirm && pass !== confirm){
+      valid = false;
+      passFields[0].classList.add('invalid-field');
+      passFields[1].classList.add('invalid-field');
+      if(!firstInvalid) firstInvalid = passFields[1];
+      showValidationMessage(container, 'كلمة المرور وتأكيد كلمة المرور غير متطابقين.');
+      firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+      return false;
+    }
+  }
+
+  if(!valid){
+    showValidationMessage(container, 'رجاءً عبّي كل المعلومات المطلوبة قبل الانتقال للخطوة التالية.');
+    firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+    firstInvalid.focus({preventScroll:true});
+    return false;
+  }
+
+  return true;
+}
+
+function validateVisibleWizard(){
+  const activeWizard = document.querySelector('.wizard:not(.hidden)');
+  if(!activeWizard) return true;
+
+  const visibleStep = activeWizard.querySelector('.step-body:not(.hidden)');
+  return validateStep(visibleStep || activeWizard);
+}
+
+function startRegister(){
+  if(!validateStep(document.getElementById('registerHome'))) return;
+
+  hideAll();
+
+  if(selectedRole==='user') document.getElementById('userRegister').classList.remove('hidden');
+
+  if(selectedRole==='clinic'){
+    document.getElementById('clinicRegister').classList.remove('hidden');
+    showClinicStep();
+  }
+
+  if(selectedRole==='doctor'){
+    document.getElementById('doctorRegister').classList.remove('hidden');
+    showDoctorStep();
+  }
+
+  if(selectedRole==='store'){
+    document.getElementById('storeRegister').classList.remove('hidden');
+    showStoreStep();
+  }
+
+  if(selectedRole==='admin') document.getElementById('adminRegister').classList.remove('hidden');
+}
+
+function backHome(){
+  hideAll();
+  document.getElementById('registerHome').classList.remove('hidden');
+}
+
+/* User */
+function nextUserStep(s){
+  if(!validateVisibleWizard()) return;
+
+  hideAll();
+  document.getElementById('userStep'+s).classList.remove('hidden');
+}
+
+function backUser1(){
+  hideAll();
+  document.getElementById('userRegister').classList.remove('hidden');
+}
+
+function backUser2(){
+  hideAll();
+  document.getElementById('userStep2').classList.remove('hidden');
+}
+
+function finishUser(){
+  if(!validateVisibleWizard()) return;
+  location.href = "user-home.html";
+}
+
+/* Clinic */
+let clinicStep=0;
+const clinicSteps=document.querySelectorAll('.clinic-step');
+const clinicProgress=document.querySelectorAll('#clinicProgress .progress-item');
+
+function showClinicStep(){
+  clinicSteps.forEach((s,i)=>s.classList.toggle('hidden',i!==clinicStep));
+  clinicProgress.forEach((x,i)=>{
+    x.classList.remove('active','done');
+    if(i<clinicStep)x.classList.add('done');
+    if(i===clinicStep)x.classList.add('active');
+    x.querySelector('.circle').textContent=i<clinicStep?'✓':i+1;
+  });
+  document.getElementById('clinicCount').textContent=`الخطوة ${clinicStep+1} من 5`;
+}
+
+function nextClinic(){
+  if(!validateStep(clinicSteps[clinicStep])) return;
+
+  if(clinicStep<clinicSteps.length-1){
+    clinicStep++;
+    showClinicStep();
+  }else{
+    location.href = "clinic-dashboard.html";
+  }
+}
+
+function prevClinic(){
+  if(clinicStep>0){
+    clinicStep--;
+    showClinicStep();
+  }else{
+    backHome();
+  }
+}
+
+/* Doctor */
+let doctorStep = 0;
+const doctorSteps = document.querySelectorAll(".doctor-step");
+const doctorProgress = document.querySelectorAll("#doctorProgress .progress-item");
+
+function showDoctorStep(){
+  doctorSteps.forEach((step, index)=>{
+    step.classList.toggle("hidden", index !== doctorStep);
+  });
+
+  doctorProgress.forEach((item, index)=>{
+    item.classList.remove("active", "done");
+
+    if(index < doctorStep){
+      item.classList.add("done");
+      item.querySelector(".circle").textContent = "✓";
+    }
+
+    if(index === doctorStep){
+      item.classList.add("active");
+      item.querySelector(".circle").textContent = index + 1;
+    }
+
+    if(index > doctorStep){
+      item.querySelector(".circle").textContent = index + 1;
+    }
+  });
+
+  document.getElementById("doctorCount").textContent =
+    `الخطوة ${doctorStep + 1} من 4`;
+}
+
+function nextDoctor(){
+  if(!validateStep(doctorSteps[doctorStep])) return;
+
+  if(doctorStep < doctorSteps.length - 1){
+    doctorStep++;
+    showDoctorStep();
+  }else{
+    location.href = redirects.doctor;
+  }
+}
+
+function prevDoctor(){
+  if(doctorStep > 0){
+    doctorStep--;
+    showDoctorStep();
+  }else{
+    backHome();
+  }
+}
+
+/* Store */
+let storeStep=0;
+const storeSteps=document.querySelectorAll('.store-step');
+const storeProgress=document.querySelectorAll('#storeProgress .progress-item');
+
+function showStoreStep(){
+  storeSteps.forEach((s,i)=>s.classList.toggle('hidden',i!==storeStep));
+  storeProgress.forEach((x,i)=>{
+    x.classList.remove('active','done');
+    if(i<storeStep)x.classList.add('done');
+    if(i===storeStep)x.classList.add('active');
+    x.querySelector('.circle').textContent=i<storeStep?'✓':i+1;
+  });
+  document.getElementById('storeCount').textContent=`الخطوة ${storeStep+1} من 5`;
+}
+
+function nextStore(){
+  if(!validateStep(storeSteps[storeStep])) return;
+
+  if(storeStep<storeSteps.length-1){
+    storeStep++;
+    showStoreStep();
+  }else{
+    location.href = "store-dashboard.html";
+  }
+}
+
+function prevStore(){
+  if(storeStep>0){
+    storeStep--;
+    showStoreStep();
+  }else{
+    backHome();
+  }
+}
+
+/* Admin */
+function finishAdmin(){
+  if(!validateVisibleWizard()) return;
+  location.href = "super-admin-dashboard.html";
+}
+
+/* Active selectable cards */
+document.addEventListener('click',e=>{
+  let t=e.target.closest('.day,.service-card,.choice-card,.pet-card');
+  if(t)t.classList.toggle('active');
+
+  let p=e.target.closest('.plan-card');
+  if(p){
+    p.parentElement.querySelectorAll('.plan-card').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+  }
+});
+
+/* Remove invalid style when user types/selects/uploads */
+document.addEventListener('input', e=>{
+  if(e.target.matches('input, textarea')){
+    e.target.classList.remove('invalid-field');
+  }
+});
+
+document.addEventListener('change', e=>{
+  if(e.target.matches('select, input[type="file"]')){
+    e.target.classList.remove('invalid-field');
+  }
+});
+
+/* File upload names */
+document.querySelectorAll('input[type="file"]').forEach(input=>{
+  input.addEventListener('change',function(){
+    let box=this.closest('.upload-box');
+    let name=box?box.querySelector('.file-name'):null;
+
+    if(name){
+      name.textContent=this.files.length===1
+        ? this.files[0].name
+        : (this.files.length>1 ? this.files.length+' ملفات مختارة' : '');
+    }
+  });
+});
+
+showDoctorStep();
+</script>
+</body>
+</html>
